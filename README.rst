@@ -1,0 +1,121 @@
+Scientific-Studio
+=================
+
+|mps-pypi| |mps-downloads| |mps-pypi-release|
+
+|mps-conda| |mps-conda-downloads| |mps-conda-release|
+
+Share scientific units, dimensional expressions and control behavior across browser applications.
+
+|mps-docs| |mps-python|
+
+
+Documentation
+-------------
+
+Use the `Scientific-Studio documentation <https://martinpdes.github.io/Scientific-Studio/docs/latest/>`__ to work through
+examples and look up the inputs and return values of individual functions.
+
+Installation
+------------
+
+.. code-block:: console
+
+   python -m pip install Scientific-Studio
+
+Export the browser module locally.
+
+.. code-block:: python
+
+   from pathlib import Path
+   from scientific_studio import browser_module
+
+   Path("scientific-studio.js").write_bytes(browser_module())
+
+Serve the file as JavaScript alongside your page. The browser needs no network access to a package registry.
+
+Browser example
+---------------
+
+Bare numbers use the displayed unit. Invalid input returns NaN. Named length expressions use micrometres. The parser tracks powers of a single quantity and does not implement general dimensional analysis.
+
+.. code-block:: javascript
+
+   import { formatQuantity, parseQuantity, expressions } from "./scientific-studio.js";
+
+   formatQuantity(0.000002, "W");                 // "2 µW"
+   parseQuantity("500 nm + 1 µm", "µm", "µm");  // 1.5
+   expressions("pitch = 500 nm").length("pitch / 2"); // 0.25 µm
+
+Contributing
+------------
+
+|mps-ci| |mps-coverage|
+
+For development setup, tests, and pull requests, see the `contributing guide <https://github.com/MartinPdeS/Scientific-Studio/blob/HEAD/CONTRIBUTING.md>`__.
+
+Contact
+-------
+
+For questions, contact Martin Poinsinet de Sivry-Houle.
+
+License
+-------
+
+Scientific-Studio is licensed under `MIT <https://github.com/MartinPdeS/Scientific-Studio/blob/HEAD/LICENSE>`__.
+
+.. |mps-python| image:: https://img.shields.io/pypi/pyversions/scientific-studio.svg?style=flat&labelColor=282D35&logoColor=white&label=Python&logo=python&color=505E70
+   :height: 22px
+   :alt: Supported Python versions
+   :target: https://pypi.org/project/scientific-studio/
+
+.. |mps-pypi| image:: https://img.shields.io/pypi/v/scientific-studio.svg?style=flat&labelColor=282D35&logoColor=white&label=PyPI&logo=pypi&color=23679C
+   :width: 110px
+   :height: 22px
+   :alt: PyPI version
+   :target: https://pypi.org/project/scientific-studio/
+
+.. |mps-downloads| image:: https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fpepy.tech%2Fbadge%2Fscientific-studio&query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%5D%29%5Blast%28%29%5D%2Ftext%28%29&style=flat&labelColor=282D35&logoColor=white&label=Total+downloads&logo=simpleanalytics&color=23679C
+   :width: 165px
+   :height: 22px
+   :alt: Total PyPI downloads
+   :target: https://pepy.tech/projects/scientific-studio
+
+.. |mps-pypi-release| image:: https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fpypi.org%2Frss%2Fproject%2Fscientific-studio%2Freleases.xml&query=substring%28%2Frss%2Fchannel%2Fitem%5B1%5D%2FpubDate%2C+6%2C+11%29&style=flat&labelColor=282D35&logoColor=white&label=Released&logo=pypi&color=23679C
+   :width: 167px
+   :height: 22px
+   :alt: Latest PyPI release date
+   :target: https://pypi.org/project/scientific-studio/#history
+
+.. |mps-docs| image:: https://img.shields.io/github/actions/workflow/status/MartinPdeS/Scientific-Studio/deploy_documentation.yml?style=flat&labelColor=282D35&logoColor=white&label=Docs&logo=readthedocs
+   :height: 22px
+   :alt: Documentation
+   :target: https://martinpdes.github.io/Scientific-Studio/docs/latest/
+
+.. |mps-ci| image:: https://img.shields.io/github/actions/workflow/status/MartinPdeS/Scientific-Studio/tests.yml?style=flat&labelColor=282D35&logoColor=white&label=Tests&logo=githubactions
+   :height: 22px
+   :alt: Tests
+   :target: https://github.com/MartinPdeS/Scientific-Studio/actions/workflows/tests.yml
+
+.. |mps-coverage| image:: https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FMartinPdeS%2FScientific-Studio%2Fpython-coverage-comment-action-data%2Fbadge.svg&query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%5D%29%5Blast%28%29%5D%2Ftext%28%29&style=flat&labelColor=282D35&logoColor=white&label=Coverage&logo=codecov&color=505E70
+   :height: 22px
+   :alt: Test coverage
+   :target: https://htmlpreview.github.io/?https://github.com/MartinPdeS/Scientific-Studio/blob/python-coverage-comment-action-data/htmlcov/index.html
+
+.. |mps-conda| image:: https://img.shields.io/conda/vn/martinpdes/scientific-studio?style=flat&labelColor=282D35&logoColor=white&label=Conda&logo=anaconda&color=286A50
+   :width: 110px
+   :height: 22px
+   :alt: Conda version
+   :target: https://anaconda.org/martinpdes/scientific-studio
+
+.. |mps-conda-downloads| image:: https://img.shields.io/conda/dn/martinpdes/scientific-studio?style=flat&labelColor=282D35&logoColor=white&label=Total+downloads&logo=simpleanalytics&color=286A50
+   :width: 165px
+   :height: 22px
+   :alt: Total Conda downloads
+   :target: https://anaconda.org/martinpdes/scientific-studio
+
+.. |mps-conda-release| image:: https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fanaconda.org%2Fmartinpdes%2Fscientific-studio%2Fbadges%2Flatest_release_date.svg&query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%5D%29%5Blast%28%29%5D%2Ftext%28%29&style=flat&labelColor=282D35&logoColor=white&label=Released&logo=anaconda&color=286A50
+   :width: 167px
+   :height: 22px
+   :alt: Latest Conda release date
+   :target: https://anaconda.org/martinpdes/scientific-studio

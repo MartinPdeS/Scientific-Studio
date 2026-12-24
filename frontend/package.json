@@ -1,0 +1,15 @@
+{
+  "name": "@martinpdes/scientific-studio",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "tsc --noEmit && node check.mjs",
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "typescript": "5.9.3"
+  }
+}

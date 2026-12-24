@@ -1,0 +1,33 @@
+show_description: false
+introduction: |-
+  Share scientific units, dimensional expressions and control behavior across browser applications.
+sections:
+- title: Installation
+  content: |-
+    .. code-block:: console
+
+       python -m pip install Scientific-Studio
+
+    Export the browser module locally.
+
+    .. code-block:: python
+
+       from pathlib import Path
+       from scientific_studio import browser_module
+
+       Path("scientific-studio.js").write_bytes(browser_module())
+
+    Serve the file as JavaScript alongside your page. The browser needs no network access to a package registry.
+
+    Browser example
+    ---------------
+
+    Bare numbers use the displayed unit. Invalid input returns NaN. Named length expressions use micrometres. The parser tracks powers of a single quantity and does not implement general dimensional analysis.
+
+    .. code-block:: javascript
+
+       import { formatQuantity, parseQuantity, expressions } from "./scientific-studio.js";
+
+       formatQuantity(0.000002, "W");                 // "2 µW"
+       parseQuantity("500 nm + 1 µm", "µm", "µm");  // 1.5
+       expressions("pitch = 500 nm").length("pitch / 2"); // 0.25 µm

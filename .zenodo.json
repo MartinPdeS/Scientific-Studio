@@ -1,0 +1,18 @@
+{
+  "title": "Scientific Studio",
+  "description": "Share scientific units, dimensional expressions and control behavior across browser applications.",
+  "creators": [
+    {
+      "name": "Poinsinet de Sivry-Houle, Martin"
+    }
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "access_right": "open",
+  "version": "0.1.0",
+  "keywords": [
+    "scientific visualization",
+    "browser"
+  ],
+  "publication_date": "2026-12-24"
+}
