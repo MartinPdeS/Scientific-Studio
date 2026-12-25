@@ -18,3 +18,11 @@ assert.equal(ui.readLightTheme("light-mode"),true);
 assert.equal(ui.choiceMode(3,true,3),"buttons");
 assert.equal(ui.formatQuantity(4000,"µW",5),"4 mW");
 assert.equal(ui.parseQuantity("1.2", "mW", "µW"),1200);
+
+const labels = ["Select · heater 1", "Heat", "Heat transfer", "Select · heater 2"];
+assert.deepEqual(ui.commandMatches(labels, "Heat"), [1,2,0,3]);
+assert.deepEqual(ui.commandMatches(labels,"  2  HEATER "),[3]);
+assert.deepEqual(ui.commandMatches(labels,"absent"),[]);
+assert.deepEqual(ui.commandMatches(labels,""),[0,1,2,3]);
+assert.deepEqual(ui.meshPresets.map(p=>p.name), ["Coarse", "Medium", "Fine", "Extra Fine"]);
+assert.equal(new Set(ui.meshPresets.map(p=>p.path)).size,4);
