@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Scientific Studio &#8212; Scientific Studio 0.2.0 documentation</title>
+    <title>Scientific Studio &#8212; Scientific Studio 0.3.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=95e61db4"></script>
+    <script src="_static/documentation_options.js?v=f129cdf0"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,7 +48,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/Scientific-Studio/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.2.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.3.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -59,7 +59,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.2.0" />
+  <meta name="docsearch:version" content="0.3.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -460,6 +460,29 @@ the requested theme in memory.</p>
 OptiFEM Studio uses the typed entry. MomentRT Studio loads a classic script
 that exposes the functions on <code class="docutils literal notranslate"><span class="pre">ScientificStudio</span></code>.</p>
 </section>
+<section id="workspace-controls">
+<h2>Workspace controls<a class="headerlink" href="#workspace-controls" title="Link to this heading">#</a></h2>
+<p>Use one <code class="docutils literal notranslate"><span class="pre">JobSlot</span></code> per independent solver. Starting a job aborts the
+previous controller. Check <code class="docutils literal notranslate"><span class="pre">finish</span></code> before clearing progress so an
+older completion cannot clear a newer job.</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">JobSlot</span><span class="p">,</span><span class="w"> </span><span class="nx">EditHistory</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./scientific-studio.js"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">jobs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">JobSlot</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">history</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">EditHistory</span><span class="p">(</span><span class="mf">50</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">jobs</span><span class="p">.</span><span class="nx">start</span><span class="p">();</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">"/mesh"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nx">signal</span><span class="o">:</span><span class="w"> </span><span class="nx">request</span><span class="p">.</span><span class="nx">signal</span><span class="p">});</span>
+<span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">jobs</span><span class="p">.</span><span class="nx">finish</span><span class="p">(</span><span class="nx">request</span><span class="p">))</span><span class="w"> </span><span class="nx">clearProgress</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Record immutable snapshots before edits. <code class="docutils literal notranslate"><span class="pre">step(current,</span> <span class="pre">false)</span></code> undoes
+an edit and <code class="docutils literal notranslate"><span class="pre">step(current,</span> <span class="pre">true)</span></code> redoes it. <code class="docutils literal notranslate"><span class="pre">publishRuns</span></code> retains
+the pinned reference when replacing a solve. <code class="docutils literal notranslate"><span class="pre">pinRun</span></code> changes that
+reference. <code class="docutils literal notranslate"><span class="pre">panelWidth</span></code> clamps a pointer position to panel bounds and
+<code class="docutils literal notranslate"><span class="pre">sliderBounds</span></code> anchors drag limits to the initial value.</p>
+</section>
 </section>
 
 
@@ -496,6 +519,7 @@ that exposes the functions on <code class="docutils literal notranslate"><span c
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#serve-a-local-copy">Serve a local copy</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#browser-example">Browser example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-behavior">Control behavior</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workspace-controls">Workspace controls</a></li>
 </ul>
   </nav></div>
 
