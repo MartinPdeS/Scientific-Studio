@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "Scientific-Studio"
-version = "0.2.0"
+version = "0.3.0"
 description = "Share scientific units, dimensional expressions and control behavior across browser applications"
 readme = "README.rst"
 requires-python = ">=3.12"
