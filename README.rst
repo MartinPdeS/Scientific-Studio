@@ -5,7 +5,7 @@ Scientific-Studio
 
 |mps-conda| |mps-conda-downloads| |mps-conda-release|
 
-Share scientific units, dimensional expressions, command navigation, mesh density icons and PNG export across browser applications.
+Share scientific units, dimensional expressions, edit history, solver cancellation, command navigation, mesh density icons and PNG export across browser applications.
 
 |mps-docs| |mps-python|
 

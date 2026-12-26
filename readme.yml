@@ -1,6 +1,6 @@
 show_description: false
 introduction: |-
-  Share scientific units, dimensional expressions, command navigation, mesh density icons and PNG export across browser applications.
+  Share scientific units, dimensional expressions, edit history, solver cancellation, command navigation, mesh density icons and PNG export across browser applications.
 sections:
 - title: Installation
   content: |-

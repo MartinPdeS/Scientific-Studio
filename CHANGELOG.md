@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Share edit history, reference retention, cancellable solver jobs, panel sizing and stable slider bounds across studio applications.
+
 ## [0.2.0] - 2026-12-25
 
 - Share keyboard command search, panel scrolling, density icons and asynchronous PNG downloads.

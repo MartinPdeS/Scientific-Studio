@@ -44,3 +44,30 @@ the requested theme in memory.
 The standalone ES module exposes the same functions as the TypeScript entry.
 OptiFEM Studio uses the typed entry. MomentRT Studio loads a classic script
 that exposes the functions on ``ScientificStudio``.
+
+
+Workspace controls
+------------------
+
+Use one ``JobSlot`` per independent solver. Starting a job aborts the
+previous controller. Check ``finish`` before clearing progress so an
+older completion cannot clear a newer job.
+
+.. code-block:: javascript
+
+   import { JobSlot, EditHistory } from "./scientific-studio.js";
+
+   const jobs = new JobSlot();
+   const history = new EditHistory(50);
+   const request = jobs.start();
+   try {
+     await fetch("/mesh", {signal: request.signal});
+   } finally {
+     if (jobs.finish(request)) clearProgress();
+   }
+
+Record immutable snapshots before edits. ``step(current, false)`` undoes
+an edit and ``step(current, true)`` redoes it. ``publishRuns`` retains
+the pinned reference when replacing a solve. ``pinRun`` changes that
+reference. ``panelWidth`` clamps a pointer position to panel bounds and
+``sliderBounds`` anchors drag limits to the initial value.
