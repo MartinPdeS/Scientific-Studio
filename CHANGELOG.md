@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-29
+
 ## [0.4.0] - 2026-12-28
 
 - Share the editor footer, inspector, navigation, Results toolbar and plot settings across both Studios.
@@ -33,7 +35,8 @@
 
 - Share scientific units, dimensional expressions and control behavior across browser applications.
 
-[Unreleased]: https://github.com/MartinPdeS/Scientific-Studio/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/MartinPdeS/Scientific-Studio/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.4.1
 [0.4.0]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.4.0
 [0.3.0]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.3.0
 [0.2.0]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.2.0
