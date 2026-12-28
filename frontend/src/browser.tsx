@@ -22,7 +22,7 @@ import {
   WorkspaceNavigation,
   HistoryButtons,
   InspectorToggle,
-  GeometryTools,
+  GeometryTools, MeshDensity, MeshMetrics, AnalysisTabs,
 } from "./components";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -46,6 +46,17 @@ export function mountFieldControls(host:Element, settingsHost:Element, props:Com
     <><PlotSettingsButton/>{createPortal(<PlotSettingsHeading/>,settingsHost)}</>);
 }
 
+export function mountAnalysisTabs(host:Element,props:ComponentProps<typeof AnalysisTabs>) {
+  render(host,<AnalysisTabs {...props}/>);
+}
+export function mountMeshTools(host:Element,props:{
+  metrics:ComponentProps<typeof MeshMetrics>;density:ComponentProps<typeof MeshDensity>
+} | null) {
+  render(host,props ? <>
+    <div id="meshMetrics"><MeshMetrics {...props.metrics}/></div>
+    <MeshDensity id="meshPresets" {...props.density}/>
+  </> : null);
+}
 export function mountGeometryTools(host: Element, props: ComponentProps<typeof GeometryTools>) {
   render(host, <GeometryTools {...props} />);
 }

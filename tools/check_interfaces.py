@@ -69,6 +69,11 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
         inspector = page.locator(".studio-inspector").first
         if module == "momentrt_studio":
             assert not page.locator("#visibility, #inspectorScroll > h3:visible").count()
+        if example != "Drifting plume":
+            geometry = page.get_by_role("group", name="Geometry tools", exact=True)
+            names = geometry.locator("[data-tool]").evaluate_all("buttons=>buttons.map(b=>b.dataset.tool)")
+            assert [name for name in names if name != "assembly"] == ["select", "snap", "measure"], (project, names)
+            assert geometry.get_by_role("button", name="Select", exact=True).get_attribute("aria-pressed") == "true"
         header = page.locator("header.studio-bar:visible")
         for width in (1366, 1151, 1150, 901, 900, 711, 710, 390, 320):
             page.set_viewport_size({"width": width, "height": 860})
@@ -162,15 +167,16 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
                 stage = page.locator('[data-studio-stage="geometry"]:visible').first
                 assert "repeating-linear-gradient" not in stage.evaluate("el => getComputedStyle(el).backgroundImage")
                 grid = page.get_by_role("button", name="Floor grid", exact=True)
-                assert grid.get_attribute("aria-pressed") == "false"
-                grid.click()
                 assert grid.get_attribute("aria-pressed") == "true"
+                assert page.get_by_role("switch", name="Perspective projection").is_checked()
+                assert page.get_by_role("button", name="Domain frame").get_attribute("aria-pressed") == "true"
                 page.wait_for_timeout(300)
-                assert page.locator("#cube:visible,.orientation-axes:visible").count() == 1
+                assert page.locator(".orientation-axes:visible").count() == 1
                 assert not page.locator(".axis-label").count()
                 page.screenshot(path=output / f"{project}-floor-{palette}.png")
                 grid.click()
                 assert grid.get_attribute("aria-pressed") == "false"
+                grid.click()
             measurements[project].append(rail.first.bounding_box()["height"])
             page.screenshot(path=output / f"{project}-{palette}.png")
         switch.click()

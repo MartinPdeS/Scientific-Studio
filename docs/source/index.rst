@@ -14,6 +14,21 @@ its mesh or sampled grid. For an existing browser canvas, use
 ``mountScientificViewport`` once and update ``mountFieldControls`` as the
 active field changes. The canvas keeps its WebGL context across updates.
 
+Editor controls
+---------------
+
+Use ``GeometryTools`` for a 3D selection. Pass the current tool, single
+selection state, snapping settings and callbacks. The component orders
+the tools and hides unavailable actions. Supply rotation help only for
+objects that support rotation. Use ``MeshMetrics`` for the display mode
+and ``MeshDensity`` for the presets. Omit the adaptive property if the
+solver supports only fixed densities. ``AnalysisTabs`` opens one panel
+at a time and sends an empty selection when it closes.
+
+Browser integrations use ``mountGeometryTools``, ``mountMeshTools`` and
+``mountAnalysisTabs``. Keep the hosts mounted between edits so keyboard
+focus and scroll position survive updates.
+
 Serve a local copy
 ------------------
 
