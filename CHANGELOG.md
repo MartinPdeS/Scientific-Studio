@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Share the editor footer, inspector, navigation, Results toolbar and plot settings across both Studios.
+- Add a bottom color scale with an interactive histogram and reusable time and slice playback controls.
+
 - Keep inspector visibility independent of window width and place its toggle at the lower edge.
 
 - Share the viewport toolbar and field view selector across both Studios.

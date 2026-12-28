@@ -13,6 +13,7 @@ root = Path(__file__).resolve().parents[2]
 output = Path("build/interfaces")
 output.mkdir(parents=True, exist_ok=True)
 measurements = {}
+navigation_styles = {}
 with sync_playwright() as runtime, ExitStack() as cleanup:
     browser = runtime.chromium.launch(args=["--enable-unsafe-swiftshader"])
     cleanup.callback(browser.close)
@@ -65,9 +66,31 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
         assert history.get_by_role("button", name="Undo").is_disabled()
         assert history.get_by_role("button", name="Redo").is_disabled()
         toggle = page.locator(".inspector-toggle:visible")
-        inspector = page.locator("#inspector, .float-panel").first
+        inspector = page.locator(".studio-inspector").first
         if module == "momentrt_studio":
             assert not page.locator("#visibility, #inspectorScroll > h3:visible").count()
+        header = page.locator("header.studio-bar:visible")
+        for width in (1366, 1151, 1150, 901, 900, 711, 710, 390, 320):
+            page.set_viewport_size({"width": width, "height": 860})
+            logo = header.locator(".studio-home img:visible")
+            assert logo.count() == 1, (project, width)
+            assert logo.bounding_box()["width"] == (106 if width > 1150 else 29), (project, width)
+            assert header.evaluate("el => el.scrollWidth <= el.clientWidth"), (project, width)
+            files = header.locator(".file-actions").bounding_box()
+            assert header.locator(".file-actions").evaluate("el => el.scrollWidth <= el.clientWidth"), (project, width)
+            dock = page.locator(".studio-tool-dock:visible")
+            assert dock.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), (project, width)
+            assert dock.bounding_box()["height"] == (45 if width > 900 else 39), (project, width)
+            assert dock.bounding_box()["y"] > 430, (project, width)
+            title = header.locator(".project-title").bounding_box()
+            solve = header.locator(".model-actions .primary:visible").bounding_box()
+            assert title["x"] + title["width"] <= solve["x"] + 1, (project, width)
+            if width <= 710:
+                assert files["y"] >= title["y"] + title["height"], (project, width)
+            elif width <= 900:
+                assert title["x"] + title["width"] <= files["x"] + 1, (project, width)
+            else:
+                assert files["x"] + files["width"] <= title["x"] + 1, (project, width)
         for width in (1440, 800, 390):
             page.set_viewport_size({"width": width, "height": 860})
             assert inspector.is_visible() and toggle.get_attribute("aria-expanded") == "true"
@@ -101,6 +124,10 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
         assert rail.nth(1).evaluate("button=>button===document.activeElement")
         page.keyboard.press("Home")
         assert rail.first.evaluate("button=>button===document.activeElement")
+        page.keyboard.press("End")
+        assert page.locator(".studio-navigation-actions [data-action=publish]:focus").count() == 1
+        page.keyboard.press("ArrowDown")
+        assert rail.first.evaluate("button=>button===document.activeElement")
         measurements[project] = []
         assert not page.get_by_role("button", name="Compact spacing").count()
         switch = page.get_by_role("button", name="Switch theme")
@@ -110,6 +137,18 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
             page.wait_for_timeout(350)
             assert page.evaluate("document.documentElement.classList.contains('light')") == (palette == "light")
             assert not page.locator("vite-error-overlay, nextjs-portal").count()
+            navigation = page.get_by_role("group", name="Workspace", exact=True)
+            assert navigation.get_attribute("class") == "studio-navigation"
+            styles = navigation.evaluate("""nav => {
+                const selectors = [".waypoint", "button[aria-pressed=true]", "button[data-action=publish]"];
+                const keys = ["font", "padding", "gap", "color", "backgroundColor", "borderRadius",
+                              "boxShadow", "transition", "height"];
+                return selectors.map(selector => {
+                    const style = getComputedStyle(nav.querySelector(selector));
+                    return Object.fromEntries(keys.map(key => [key, style[key]]));
+                });
+            }""")
+            assert styles == navigation_styles.setdefault(palette, styles), (project, palette, styles)
             color = page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--blue').trim()")
             assert color == ("#ffab5d" if palette == "standard" else "#994206"), (project, color)
             toolbar = page.get_by_role("group", name="Viewport controls", exact=True).first
@@ -135,14 +174,9 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
             measurements[project].append(rail.first.bounding_box()["height"])
             page.screenshot(path=output / f"{project}-{palette}.png")
         switch.click()
-        if module == "momentrt_studio":
-            assert not page.locator("#modelTree, #treeHeader").count()
-        else:
-            tree = page.get_by_role("button", name="Model tree", exact=True).first
-            old = tree.get_attribute("aria-expanded")
-            tree.click()
-            assert tree.get_attribute("aria-expanded") != old
-            tree.click()
+        assert not inspector.locator(".model-tree, #modelTree, #treeHeader, .float-handle").count()
+        assert not page.locator('[aria-label="Pin sidebar"], [aria-label="Unpin sidebar"]').count()
+        assert page.locator(".inspector-resize").is_visible()
         page.get_by_role("button", name="Search model commands").first.click()
         page.locator("dialog:visible input, .command-search:visible").first.wait_for(timeout=4000)
         page.keyboard.press("Escape")
@@ -152,12 +186,17 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
             page.set_viewport_size({"width": width, "height": 860})
             page.wait_for_timeout(250)
             page.screenshot(path=output / f"{project}-{width}.png")
-            sidebar = page.locator("#sections:visible, .studio-body .work-modes:visible").first
+            sidebar = page.locator(".studio-navigation:visible").first
             bounds = sidebar.bounding_box()
             assert bounds["x"] == 0 and bounds["width"] == 154, (project, width, bounds)
             assert rail.first.bounding_box()["height"] == 39
             assert rail.first.bounding_box()["y"] < rail.nth(1).bounding_box()["y"]
             assert sidebar.locator(".waypoint:visible").count() == 3
+            actions = sidebar.locator(".studio-navigation-actions > button")
+            assert actions.evaluate_all("buttons => buttons.map(el => el.dataset.action)") == [
+                "checks", "runs", "python", "publish",
+            ]
+            assert actions.evaluate_all("buttons => buttons.every(el => el.offsetHeight === 39)")
             publish = sidebar.locator('button[data-action="publish"]')
             assert publish.locator("span").is_visible()
             assert publish.bounding_box()["x"] < 154
@@ -175,9 +214,14 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
         rail.first.click(trial=True)
         page.set_viewport_size({"width": 800, "height": 850})
         page.get_by_role("button", name="Mesh", exact=True).first.click()
-        assert inspector.is_visible(), project
-        page.set_viewport_size({"width": 390, "height": 850})
-        assert inspector.is_visible(), project
+        for width in (1440, 800, 390):
+            page.set_viewport_size({"width": width, "height": 850})
+            assert inspector.is_visible(), project
+            if example == "Thermal vias":
+                panel = page.locator(".mesh-dock:visible").bounding_box()
+                tools = page.locator(".studio-tool-dock:visible").bounding_box()
+                assert (tools["y"] + tools["height"] <= panel["y"] or
+                        panel["y"] + panel["height"] <= tools["y"]), (width, panel, tools)
         toggle.click()
         page.set_viewport_size({"width": 1440, "height": 920})
         assert not inspector.is_visible(), project

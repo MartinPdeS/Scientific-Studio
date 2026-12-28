@@ -9,8 +9,8 @@ body{max-width:1180px;padding:24px;margin:auto;background:var(--base);color:var(
 header,section>div,.tree-head,.activity-tabs,#projects,.studio-project,.example-search{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 h1{font-size:22px;margin-right:auto}
 p,small,output{color:var(--mute);line-height:1.55}
-main{display:grid;grid-template-columns:170px 1fr;gap:18px;margin-top:24px}
-section,nav{padding:18px;border:1px solid var(--line);border-radius:var(--studio-radius);background:var(--panel)}
+main{display:grid;grid-template-columns:var(--studio-sidebar-width) 1fr;gap:18px;margin-top:24px}
+section{padding:18px;border:1px solid var(--line);border-radius:var(--studio-radius);background:var(--panel)}
 article{display:grid;gap:16px;min-width:0}
 h2{font-size:14px;margin:0 0 16px}
 button,input{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:6px 10px;color:inherit;background:var(--raised);border:1px solid transparent;border-radius:6px;font:inherit;cursor:pointer}
@@ -18,11 +18,9 @@ input{cursor:text;background:var(--area);min-width:0}
 button:hover,input:focus{border-color:var(--blue)}
 button[aria-pressed=true],button[aria-expanded=true]{background:var(--tint);color:var(--blue)}
 button.primary{background:var(--blue);color:var(--base);font-weight:600}
-nav button{width:100%;margin-bottom:4px;background:none}
-nav small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin:16px 0 8px}
 section>div+div{margin-top:14px}
 #event{display:block;padding:12px;background:var(--area);margin-top:12px;border-left:3px solid var(--blue)}
-@media(max-width:620px){main{grid-template-columns:1fr}nav button{width:auto}body{padding:10px}}
+@media(max-width:620px){main{grid-template-columns:1fr}body{padding:10px}}
 </style>
 <header><h1>Scientific Studio · Component gallery</h1><div id="themeHost"></div></header>
 <p>Explore the shared editor controls. Actions update the event display locally. This preview runs without a solver.</p>

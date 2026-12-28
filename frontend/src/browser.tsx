@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { createPortal } from "react-dom";
 import {
+  ScaleRange, SlicePlayback,
   ProjectTabs,
   TreeHeader,
   GallerySearch,
@@ -12,14 +13,16 @@ import {
   SolveAction,
   ActivityTabs,
   ViewportToolbar,
-  FieldViews,
+  FieldViews, PlotSettingsButton, PlotSettingsHeading,
   CardHeading,
   ThemeButton,
+  StudioLogo,
   StudyTabs,
   FileActions,
   WorkspaceNavigation,
   HistoryButtons,
   InspectorToggle,
+  GeometryTools,
 } from "./components";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -38,10 +41,17 @@ export function mountFiles(host: Element) {
 export function mountViewport(host: Element, props: ComponentProps<typeof ViewportToolbar>) {
   render(host, <ViewportToolbar {...props} />);
 }
-export function mountFieldViews(host: Element, choices: ComponentProps<typeof FieldViews>["choices"]) {
-  render(host, <FieldViews choices={choices} />);
+export function mountResultTools(host: Element, heading: Element, choices: ComponentProps<typeof FieldViews>["choices"]) {
+  render(host, <>
+    <FieldViews choices={choices} />
+    <PlotSettingsButton help="Set the color scale, palette, field effects and geometry overlays." />
+    {createPortal(<PlotSettingsHeading />, heading)}
+  </>);
 }
 
+export function mountGeometryTools(host: Element, props: ComponentProps<typeof GeometryTools>) {
+  render(host, <GeometryTools {...props} />);
+}
 export function mountInspectorToggle(host: Element, props: ComponentProps<typeof InspectorToggle>) {
   render(host, <InspectorToggle {...props} />);
 }
@@ -83,9 +93,19 @@ export function mountSolve(host: Element, props: ComponentProps<typeof SolveActi
   render(host, <SolveAction {...props} />);
 }
 
+export function mountLogo(host: Element, props: ComponentProps<typeof StudioLogo>) {
+  render(host, <StudioLogo {...props} />);
+}
 export function mountTheme(host: Element) {
   render(host, <ThemeButton id="theme" />);
 }
 export function mountStudyTabs(host: Element, props: ComponentProps<typeof StudyTabs>) {
   render(host, <StudyTabs {...props} />);
+}
+
+export function mountScale(host:Element, props:ComponentProps<typeof ScaleRange> | null) {
+  render(host,props ? <ScaleRange {...props}/> : null);
+}
+export function mountSlices(host:Element, props:ComponentProps<typeof SlicePlayback> | null) {
+  render(host,props ? <SlicePlayback {...props}/> : null);
 }

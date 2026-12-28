@@ -104,3 +104,20 @@ With a local checkout, run ``make components`` and open
 Run ``make interfaces`` with both sibling applications installed and
 Playwright Chromium available to compare the editors. The test starts
 temporary local servers and saves screenshots under ``build/interfaces``.
+
+
+Field scales and playback
+-------------------------
+
+Use ``ScaleRange`` in React or ``mountScale(host, props)`` in a standalone
+page. Pass physical sample values, the lower and upper limits, the unit
+and the renderer’s color stops. The histogram uses 60 bins with square-root
+heights. Set ``scaleFactor`` for an inverse hyperbolic sine mapping or
+``log`` for logarithmic data. Pass ``logFloor: 0`` for strictly positive data
+when the renderer uses the full logarithmic range.
+
+``PlaybackBar`` accepts a controlled frame index and a seek callback.
+``PlanePlayer`` uses the same controls for spatial positions. The standalone
+``mountSlices`` adapter accepts grid dimensions, physical extents in mm and a
+callback receiving the axis and sample index. Pass null to unmount a player
+when leaving its view.
