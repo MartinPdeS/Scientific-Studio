@@ -3,6 +3,17 @@ Scientific Studio
 
 Share scientific units, dimensional expressions and control behavior across browser applications. The Python distribution includes a standalone browser module.
 
+Shared 3D viewport
+------------------
+
+Use ``ScientificViewport`` to arrange tools, scene, scale, playback and analysis.
+``FieldControls`` exposes surface, slice, clip, isosurface and volume views.
+Supply vector or displacement capabilities only for fields that support
+them. The application owns the plot state and provides the renderer with
+its mesh or sampled grid. For an existing browser canvas, use
+``mountScientificViewport`` once and update ``mountFieldControls`` as the
+active field changes. The canvas keeps its WebGL context across updates.
+
 Serve a local copy
 ------------------
 

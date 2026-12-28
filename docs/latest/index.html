@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Scientific Studio &#8212; Scientific Studio 0.4.0 documentation</title>
+    <title>Scientific Studio &#8212; Scientific Studio 0.4.1 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
 <link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="_static/documentation_options.js?v=1437fa6d"></script>
+    <script src="_static/documentation_options.js?v=bd778e0b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,7 +48,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/Scientific-Studio/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.4.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.4.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -59,7 +59,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.4.0" />
+  <meta name="docsearch:version" content="0.4.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -426,6 +426,16 @@
   <section id="scientific-studio">
 <h1>Scientific Studio<a class="headerlink" href="#scientific-studio" title="Link to this heading">#</a></h1>
 <p>Share scientific units, dimensional expressions and control behavior across browser applications. The Python distribution includes a standalone browser module.</p>
+<section id="shared-3d-viewport">
+<h2>Shared 3D viewport<a class="headerlink" href="#shared-3d-viewport" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ScientificViewport</span></code> to arrange tools, scene, scale, playback and analysis.
+<code class="docutils literal notranslate"><span class="pre">FieldControls</span></code> exposes surface, slice, clip, isosurface and volume views.
+Supply vector or displacement capabilities only for fields that support
+them. The application owns the plot state and provides the renderer with
+its mesh or sampled grid. For an existing browser canvas, use
+<code class="docutils literal notranslate"><span class="pre">mountScientificViewport</span></code> once and update <code class="docutils literal notranslate"><span class="pre">mountFieldControls</span></code> as the
+active field changes. The canvas keeps its WebGL context across updates.</p>
+</section>
 <section id="serve-a-local-copy">
 <h2>Serve a local copy<a class="headerlink" href="#serve-a-local-copy" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -559,6 +569,7 @@ when leaving its view.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-3d-viewport">Shared 3D viewport</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#serve-a-local-copy">Serve a local copy</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#browser-example">Browser example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-behavior">Control behavior</a></li>
