@@ -4,7 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { createPortal } from "react-dom";
 import {
-  ScaleRange, SlicePlayback,
+  ScaleRange, SlicePlayback, ThresholdSlider,
   ProjectTabs,
   TreeHeader,
   GallerySearch,
@@ -13,7 +13,7 @@ import {
   SolveAction,
   ActivityTabs,
   ViewportToolbar,
-  FieldViews, PlotSettingsButton, PlotSettingsHeading,
+  ScientificViewport, FieldControls, ViewAxes, PlotSettingsButton, PlotSettingsHeading,
   CardHeading,
   ThemeButton,
   StudioLogo,
@@ -41,12 +41,9 @@ export function mountFiles(host: Element) {
 export function mountViewport(host: Element, props: ComponentProps<typeof ViewportToolbar>) {
   render(host, <ViewportToolbar {...props} />);
 }
-export function mountResultTools(host: Element, heading: Element, choices: ComponentProps<typeof FieldViews>["choices"]) {
-  render(host, <>
-    <FieldViews choices={choices} />
-    <PlotSettingsButton help="Set the color scale, palette, field effects and geometry overlays." />
-    {createPortal(<PlotSettingsHeading />, heading)}
-  </>);
+export function mountFieldControls(host:Element, settingsHost:Element, props:ComponentProps<typeof FieldControls> | null) {
+  render(host,props ? <FieldControls {...props} settingsHost={settingsHost}/> :
+    <><PlotSettingsButton/>{createPortal(<PlotSettingsHeading/>,settingsHost)}</>);
 }
 
 export function mountGeometryTools(host: Element, props: ComponentProps<typeof GeometryTools>) {
@@ -106,6 +103,22 @@ export function mountStudyTabs(host: Element, props: ComponentProps<typeof Study
 export function mountScale(host:Element, props:ComponentProps<typeof ScaleRange> | null) {
   render(host,props ? <ScaleRange {...props}/> : null);
 }
+export function mountThreshold(host:Element,props:ComponentProps<typeof ThresholdSlider>) {
+  render(host,<ThresholdSlider {...props}/>);
+}
 export function mountSlices(host:Element, props:ComponentProps<typeof SlicePlayback> | null) {
   render(host,props ? <SlicePlayback {...props}/> : null);
+}
+
+// The standalone adapter adopts the application's existing canvases. Moving
+// these nodes preserves their WebGL contexts and native pointer listeners.
+export function mountScientificViewport(host:Element, scene:HTMLElement, analysis:HTMLElement[],focus:(axis:string)=>void) {
+  render(host,<ScientificViewport id="stage"
+    tools={<div id="renderModes" className="studio-results-bar" hidden/>}
+    scene={<div className="viewport-slot" ref={slot=>{slot?.append(scene)}}/>}
+    scale={<div id="legend" hidden/>}
+    playback={<div id="slicePlayback"/>}
+    analysis={<div className="viewport-slot" ref={slot=>{slot?.append(...analysis)}}/>}
+  />);
+  render(scene.querySelector("#cube")!,<ViewAxes focus={focus}/>);
 }
