@@ -1,6 +1,6 @@
 show_description: false
 introduction: |-
-  Share scientific units, dimensional expressions, edit history, solver cancellation, command navigation, mesh density icons and PNG export across browser applications.
+  Build consistent simulation workspaces in OptiFEM Studio and MomentRT Studio. Share scientific units, dimensional expressions, edit history, solver cancellation, command navigation, mesh density icons and PNG export across browser applications.
 sections:
 - title: Installation
   content: |-
@@ -31,3 +31,10 @@ sections:
        formatQuantity(0.000002, "W");                 // "2 µW"
        parseQuantity("500 nm + 1 µm", "µm", "µm");  // 1.5
        expressions("pitch = 500 nm").length("pitch / 2"); // 0.25 µm
+- title: Workspace controls
+  content: |-
+    The Graphite & Copper theme supplies consistent colors, typography and 3D geometry grids. Both Studios use the same navigation, project tabs, file actions, inspector headings and collapse controls, viewport toolbar, field view selector and activity tabs. The editor sidebar stays 154 pixels wide and scrolls vertically on short screens. Each application supplies its own model data and solver actions.
+
+    From a development checkout, run ``make components`` and open ``build/components.html`` offline. Switch between light and dark themes and use the arrow keys to move through the navigation rail.
+
+    Run ``make interfaces`` with both Studio checkouts installed alongside this repository and Playwright Chromium available. Review the screenshots in ``build/interfaces/`` at desktop, tablet and phone widths.

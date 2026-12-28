@@ -49,3 +49,45 @@ assert.deepEqual(ui.publishRuns(runs,[4],id,true).runs,[4,3,1]);
 assert.equal(ui.panelWidth(940,1200,false,255,460),260);
 assert.equal(ui.panelWidth(0,1200,true,255,460),255);
 assert.deepEqual(ui.sliderBounds(-2),{min:-3,max:-1,step:0.01});
+
+// Both consumers use the same React elements. Render them without a browser
+// to catch markup and accessibility regressions on every frontend build.
+const markup = await build({
+  stdin: {loader:"tsx", resolveDir:process.cwd(),contents:`
+    import { renderToStaticMarkup } from "react-dom/server";
+    import {WorkspaceNavigation,ActivityTabs,InspectorCard,GalleryFilters,TreeHeader,ViewportToolbar,FieldViews,FileActions,StartRun,SolveAction,ProjectTabs} from "./src/components";
+    const noop=()=>{};
+    export default renderToStaticMarkup(<>
+      <WorkspaceNavigation active="mesh" select={noop} items={[{key:"mesh",section:"Compute",label:"Mesh",icon:"mesh"},{key:"results",label:"Results",icon:"results",disabled:true}]}/>
+      <ActivityTabs tab="Queue" count={3} running={false} issue open={noop}/>
+      <InspectorCard title="Dimensions" expanded={false}>Sample</InspectorCard>
+      <TreeHeader name="Sample" expanded={false} toggle={noop} commands={noop}/>
+      <GalleryFilters choices={["Models","Studies"]} value="Studies" select={noop}/>
+      <ViewportToolbar focus={noop} floor={{active:true,run:noop}} snapshot={{run:noop}}/><FieldViews choices={[{label:"Slice",active:true,run:noop,help:"Inspect slice"}]}/><FileActions onNew={noop}/><StartRun/><SolveAction busy label="Solve"/>
+      <ProjectTabs tabs={[{id:1,name:"Probe",active:true,dirty:true,activate:noop,close:noop}]}/>
+    </>);
+  `},
+  bundle:true,platform:"node",format:"esm",packages:"external",jsx:"automatic",write:false,
+});
+const {writeFileSync,unlinkSync}=await import("node:fs");
+const entry=new URL("./.test-controls-"+process.pid+".mjs",import.meta.url);
+try {
+  writeFileSync(entry,markup.outputFiles[0].contents);
+  const html=(await import(entry.href)).default;
+  for(const name of ["Viewport controls","Floor grid","Download plot as PNG","Field view","Slice","Model tree","Reset isometric view","Look along x","Look along y","Look along z","Solver activity","Search model commands","New project","Unsaved changes","Close project Probe","Stop"])
+    assert.ok(html.includes('aria-label="'+name+'"'),name);
+  assert.match(html,/data-view="mesh"[^>]+aria-pressed="true"/);
+  assert.match(html,/data-view="results"[^>]+disabled/);
+  assert.match(html,/Queue<b>3<\/b>/);
+  assert.match(html,/data-dimension="Studies" aria-pressed="true"/);
+  assert.ok(html.includes("Start run") && html.includes('class="inspector-card '));
+} finally {unlinkSync(entry)}
+
+for (const zoom of [0.5, 1, 2, 4, 8, 16]) {
+  const [lines, center] = ui.floorGridLayers(10, 4, false, zoom);
+  assert.equal(lines.positions.length, 12 * 24 * Math.min(8, Math.max(1, zoom)));
+  assert.equal(center.positions.length, 12);
+  for (const {positions} of [lines, center])
+    for (let i=2; i<positions.length; i+=3) assert.ok(Math.abs(positions[i]+2.02)<1e-6);
+  assert.equal(Math.max(...lines.positions),6.75);
+}

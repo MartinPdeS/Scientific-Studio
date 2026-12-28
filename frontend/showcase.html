@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific Studio · Component gallery</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1180px;padding:24px;margin:auto;background:var(--base);color:var(--ink)}
+header,section>div,.tree-head,.activity-tabs,#projects,.studio-project,.example-search{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:22px;margin-right:auto}
+p,small,output{color:var(--mute);line-height:1.55}
+main{display:grid;grid-template-columns:170px 1fr;gap:18px;margin-top:24px}
+section,nav{padding:18px;border:1px solid var(--line);border-radius:var(--studio-radius);background:var(--panel)}
+article{display:grid;gap:16px;min-width:0}
+h2{font-size:14px;margin:0 0 16px}
+button,input{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:6px 10px;color:inherit;background:var(--raised);border:1px solid transparent;border-radius:6px;font:inherit;cursor:pointer}
+input{cursor:text;background:var(--area);min-width:0}
+button:hover,input:focus{border-color:var(--blue)}
+button[aria-pressed=true],button[aria-expanded=true]{background:var(--tint);color:var(--blue)}
+button.primary{background:var(--blue);color:var(--base);font-weight:600}
+nav button{width:100%;margin-bottom:4px;background:none}
+nav small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin:16px 0 8px}
+section>div+div{margin-top:14px}
+#event{display:block;padding:12px;background:var(--area);margin-top:12px;border-left:3px solid var(--blue)}
+@media(max-width:620px){main{grid-template-columns:1fr}nav button{width:auto}body{padding:10px}}
+</style>
+<header><h1>Scientific Studio · Component gallery</h1><div id="themeHost"></div></header>
+<p>Explore the shared editor controls. Actions update the event display locally. This preview runs without a solver.</p>
+<output id="event" aria-live="polite">Ready</output>
+<main>
+<nav id="rail" aria-label="Workspace"></nav>
+<article>
+<section><h2>Projects</h2><div id="files"></div><div id="projects"></div></section>
+<section><h2>Example library</h2><div id="filters"></div><div id="search"></div></section>
+<section><h2>Model and viewport</h2><div class="model-tree" id="tree"></div><p id="contents" hidden>Sample · Sources · Detectors · Mesh</p><div id="camera"></div></section>
+<section><h2>Solver and studies</h2><div id="solve"></div><div id="study"></div><div id="activity"></div></section>
+</article></main>
+<script type="module">
+import * as ui from "./scientific-studio.js";
+const el=id=>document.getElementById(id);
+const show=text=>el("event").textContent=text;
+ui.installStudio();
+ui.mountTheme(el("themeHost"));
+
+const items=["Geometry","Materials","Mesh","Solver","Results","Studies"].map((label,i)=>({
+  key:label,label,icon:label.toLowerCase(),section:({0:"Model",2:"Compute",4:"Analyze"})[i]
+}));
+function select(active){ui.mountNavigation(el("rail"),{active,items,select});show(active)}
+select("Geometry");
+ui.mountFiles(el("files"));
+ui.mountViewport(el("camera"),{focus:()=>{}});
+ui.mountStart(el("study"));
+for(const host of ["files","camera","study"])el(host).onclick=e=>{
+ const button=e.target.closest("button");if(button)show(button.getAttribute("aria-label")||button.textContent)
+};
+const names=["Thermal vias","Contact sensor"];
+function projects(active){ui.mountProjects(el("projects"),{tabs:names.map((name,i)=>({name,id:name,active:active===i,dirty:i===1,activate:()=>projects(i),close:()=>show("Close "+name)}))})}
+projects(0);
+function filters(value){ui.mountFilters(el("filters"),{value,choices:["Models","Studies","Favorites","Checks"],select:filters});show(value)}
+filters("Models");
+ui.mountSearch(el("search"));
+el("search").oninput=e=>show(e.target.value);
+function tree(expanded){el("contents").hidden=!expanded;ui.mountTree(el("tree"),{name:"Contact sensor",expanded,toggle:()=>tree(!expanded),commands:()=>show("Search model commands")})}
+tree(false);
+function solve(busy){ui.mountSolve(el("solve"),{label:"Solve",busy,action:()=>solve(!busy)});show(busy?"Running":"Ready")}
+solve(false);
+function activity(tab){ui.mountActivity(el("activity"),{tab,count:2,running:false,issue:true,open:activity});show(tab||"Ready")}
+activity("");
+</script>
+</html>

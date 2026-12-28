@@ -37,7 +37,11 @@ The default limit is two. A single selected choice is fixed text, while
 a single unselected choice remains an actionable button. Zero choices
 hide the control. Each host renders its own accessible HTML.
 
-Use ``readLightTheme(key)`` and ``saveTheme(key, light)`` with an application
+Both Studios use ``ThemeButton`` to keep the theme consistent across workspaces.
+On localhost and 127.0.0.1 a preference cookie shares the theme across ports
+on the same host. Other deployments store it per origin.
+
+For independent applications use ``readLightTheme(key)`` and ``saveTheme(key, light)`` with an application
 specific storage key. When storage is blocked, the host can still apply
 the requested theme in memory.
 
@@ -71,3 +75,32 @@ an edit and ``step(current, true)`` redoes it. ``publishRuns`` retains
 the pinned reference when replacing a solve. ``pinRun`` changes that
 reference. ``panelWidth`` clamps a pointer position to panel bounds and
 ``sliderBounds`` anchors drag limits to the initial value.
+
+Using the shared interface
+---------------------------
+
+The Graphite & Copper palette, inspector cards, study tabs and navigation
+live in ``frontend/src/design.ts``. Change the shared rules there and refresh
+both consumers. The optional **Floor grid** sits beneath the 3D model.
+Use ``floorGrid`` for a native grid helper and ``floorGridLayers`` for
+centered line segments. Both use the same scale, colors and subdivisions.
+The orientation marker remains independent of the grid.
+
+Call ``installStudio()`` once when the application starts. OptiFEM imports
+the React components from ``frontend/src/components.tsx`` through its
+vendor directory. MomentRT attaches them to dedicated DOM elements using
+the browser module. Keep each mounted element separate from any content
+that the host replaces during an update.
+
+.. code-block:: javascript
+
+   import { installStudio, mountTheme } from "./scientific-studio.js";
+
+   installStudio();
+   mountTheme(document.querySelector("#themeHost"));
+
+With a local checkout, run ``make components`` and open
+``build/components.html`` to try the controls without a solver.
+Run ``make interfaces`` with both sibling applications installed and
+Playwright Chromium available to compare the editors. The test starts
+temporary local servers and saves screenshots under ``build/interfaces``.

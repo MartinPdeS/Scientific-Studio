@@ -7,7 +7,7 @@ RELEASE_KIND := $(filter major minor patch,$(MAKECMDGOALS))
 help:
 	@echo "Development: editable quality test coverage check docs build clean"
 	@echo "Maintenance: readme readme-check release-check tag release"
-	@echo "Browser: frontend frontend-check"
+	@echo "Browser: frontend frontend-check components interfaces duplicates"
 
 coverage:
 	$(PYTHON) -m pytest --cov=scientific_studio --cov-report=term-missing --cov-report=xml:coverage.xml
@@ -64,3 +64,13 @@ release:
 
 major minor patch:
 	@:
+
+.PHONY: components interfaces duplicates
+components: frontend
+	node frontend/showcase.mjs
+
+duplicates:
+	$(PYTHON) tools/check_duplicates.py
+
+interfaces: duplicates
+	$(PYTHON) tools/check_interfaces.py

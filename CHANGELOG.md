@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+- Keep inspector visibility independent of window width and place its toggle at the lower edge.
+
+- Share the viewport toolbar and field view selector across both Studios.
+
+- Keep editor navigation on the left at every window size.
+
+- Share Undo, Redo, Python and Publish controls across editors.
+
+- Show a single optional floor grid beneath 3D models. Keep orientation axes in the corner.
+- Centralize Graphite & Copper colors, navigation, inspector cards, study tabs and activity styles.
+- Share theme preferences between local Studio ports and provide common Dashboard and Samples controls.
+
+- Share React and TypeScript workspace controls across both Studios, with an offline gallery and cross-application browser checks.
+
 ## [0.3.0] - 2026-12-26
 
 - Share edit history, reference retention, cancellable solver jobs, panel sizing and stable slider bounds across studio applications.
