@@ -4,7 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { createPortal } from "react-dom";
 import {
-  ScaleRange, SlicePlayback, ThresholdSlider,
+  ScaleRange, SlicePlayback, PlaneOffset, ThresholdSlider,
   ProjectTabs,
   TreeHeader,
   GallerySearch,
@@ -116,6 +116,9 @@ export function mountScale(host:Element, props:ComponentProps<typeof ScaleRange>
 }
 export function mountThreshold(host:Element,props:ComponentProps<typeof ThresholdSlider>) {
   render(host,<ThresholdSlider {...props}/>);
+}
+export function mountPlaneOffset(host:Element,props:ComponentProps<typeof PlaneOffset>){
+  render(host,<div className="plane-controls"><PlaneOffset {...props}/></div>);
 }
 export function mountSlices(host:Element, props:ComponentProps<typeof SlicePlayback> | null) {
   render(host,props ? <SlicePlayback {...props}/> : null);

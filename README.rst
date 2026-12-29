@@ -50,7 +50,9 @@ Bare numbers use the displayed unit. Invalid input returns NaN. Named length exp
 Workspace controls
 ------------------
 
-The Graphite & Copper theme supplies consistent colors, typography and 3D geometry grids. Both Studios use the same navigation, project tabs, file actions, inspector headings and collapse controls, viewport toolbar, field view selector and activity tabs. The editor sidebar stays 154 pixels wide and scrolls vertically on short screens. Each application supplies its own model data and solver actions.
+The Graphite & Copper theme supplies consistent colors, typography and 3D geometry grids. Both Studios use the same navigation, project tabs, file actions, inspector headings and collapse controls, viewport toolbar, field view selector and activity tabs. The editor sidebar stays 168 pixels wide and scrolls vertically on short screens. Each application supplies its own model data and solver actions.
+
+In either 3D editor, Shift-click **Iso** or press **Shift+V** to open view options. Press **F** to frame the selection. Use the left and right bracket keys to revisit camera positions without changing the model. The same menu saves views in the browser, opens a fullscreen presentation and exports images or video.
 
 From a development checkout, run ``make components`` and open ``build/components.html`` offline. Switch between light and dark themes and use the arrow keys to move through the navigation rail.
 

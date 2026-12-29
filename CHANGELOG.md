@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Share plot settings, including color limits, mesh styles, linked sections and annotations. Compare rendered controls across six field views in the browser tests.
+- Shift-click Iso to save a view, navigate camera history, present fullscreen, add annotations or export a figure or recording.
+- Widen the navigation rail to 168 pixels and share plane controls between the editors.
+
 ## [0.4.1] - 2026-12-29
 
 ## [0.4.0] - 2026-12-28
