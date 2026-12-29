@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-29
+
 - Share plot settings, including color limits, mesh styles, linked sections and annotations. Compare rendered controls across six field views in the browser tests.
 - Shift-click Iso to save a view, navigate camera history, present fullscreen, add annotations or export a figure or recording.
 - Widen the navigation rail to 168 pixels and share plane controls between the editors.
@@ -39,7 +41,8 @@
 
 - Share scientific units, dimensional expressions and control behavior across browser applications.
 
-[Unreleased]: https://github.com/MartinPdeS/Scientific-Studio/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/MartinPdeS/Scientific-Studio/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.4.2
 [0.4.1]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.4.1
 [0.4.0]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.4.0
 [0.3.0]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.3.0
