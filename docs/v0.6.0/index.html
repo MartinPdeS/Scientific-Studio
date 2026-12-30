@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Scientific Studio &#8212; Scientific Studio 0.3.0 documentation</title>
+    <title>Scientific Studio &#8212; Scientific Studio 0.6.0 documentation</title>
   
   
   
@@ -25,30 +25,30 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="_static/documentation_options.js?v=f129cdf0"></script>
+    <script src="_static/documentation_options.js?v=dda85ae5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/Scientific-Studio/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.3.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.6.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -59,7 +59,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.3.0" />
+  <meta name="docsearch:version" content="0.6.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -104,7 +104,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="search.html"
@@ -119,7 +120,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -175,10 +176,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -191,15 +192,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
       
@@ -262,10 +263,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -323,15 +324,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-3"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-3"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-3">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
         
@@ -425,6 +426,79 @@
   <section id="scientific-studio">
 <h1>Scientific Studio<a class="headerlink" href="#scientific-studio" title="Link to this heading">#</a></h1>
 <p>Share scientific units, dimensional expressions and control behavior across browser applications. The Python distribution includes a standalone browser module.</p>
+<section id="shared-3d-viewport">
+<h2>Shared 3D viewport<a class="headerlink" href="#shared-3d-viewport" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ScientificViewport</span></code> to arrange tools, scene, scale, playback and analysis.
+<code class="docutils literal notranslate"><span class="pre">FieldControls</span></code> exposes surface, slice, clip, isosurface and volume views.
+Supply vector or displacement capabilities only for fields that support
+them. The application owns the plot state and provides the renderer with
+its mesh or sampled grid. For an existing browser canvas, use
+<code class="docutils literal notranslate"><span class="pre">mountScientificViewport</span></code> once and update <code class="docutils literal notranslate"><span class="pre">mountFieldControls</span></code> as the
+active field changes. The canvas keeps its WebGL context across updates.</p>
+<section id="plot-settings">
+<h3>Plot settings<a class="headerlink" href="#plot-settings" title="Link to this heading">#</a></h3>
+<p>Open <strong>Plot settings</strong> beside the field views. Select a heading to
+collapse or expand its controls.</p>
+<ul class="simple">
+<li><p><strong>Appearance</strong> sets the palette, scale and manual color limits. The
+limits also follow the handles on the histogram.</p></li>
+<li><p><strong>Geometry</strong> controls mesh edges and transparent solids. A MomentRT
+slice uses the intersections of the plane with the tetrahedra.
+Expand <strong>Layers &amp; objects</strong> to change individual guides.</p></li>
+<li><p><strong>Visualization</strong> controls the current representation. For a slice,
+enable <strong>Linked section</strong> to see a face-on view of the same plane.
+Move the plane below the viewport. For streamlines, choose line
+density and enable direction markers when vector data is available.</p></li>
+<li><p><strong>Annotations</strong> controls the domain maximum, slice isolines and
+their labels. The maximum applies to the whole field.</p></li>
+</ul>
+<p>Use the same <code class="docutils literal notranslate"><span class="pre">FieldControls</span></code> component in both hosts. Supply the available
+field data and callbacks for changes. Options such as material sampling,
+source regions and phase are shown only for applicable results.</p>
+</section>
+<section id="working-in-a-3d-view">
+<h3>Working in a 3D view<a class="headerlink" href="#working-in-a-3d-view" title="Link to this heading">#</a></h3>
+<p>Drag empty space to orbit, drag with the middle button to pan and scroll
+to zoom toward the pointer. Press <strong>F</strong> to frame a selection. Hover over
+the axes to reveal the orientation cube. Click a face for a standard
+view or Shift-click it for the opposite direction. <strong>Iso</strong> resets the view.</p>
+<p>In a slice or clip view, hold <strong>Shift</strong> and drag vertically to move the
+plane. Hold <strong>Alt</strong> (Option on macOS) and drag to rotate it.</p>
+<p>Shift-click <strong>Iso</strong> or press <strong>Shift+V</strong> for view options.</p>
+<ul class="simple">
+<li><p><strong>Previous view</strong> and <strong>Next view</strong> use the left and right bracket
+keys. Camera history is separate from model undo.</p></li>
+<li><p><strong>Save view</strong> stores the camera and plot settings for the current
+application and view type in this browser. Reusing a name replaces it.</p></li>
+<li><p><strong>Probe</strong>, <strong>Distance</strong> and <strong>Note</strong> appear on canvases with a picker.
+Click once for a reading or note, twice for distance. Escape cancels
+the tool. These annotations are snapshots. MomentRT uses object centers
+for sample objects and the top face for volume and isosurface readings.</p></li>
+<li><p><strong>Present fullscreen</strong> fills the screen. Escape returns to the editor.</p></li>
+<li><p><strong>Export PNG</strong> and <strong>Export SVG</strong> capture the visible canvases. SVG
+embeds the rendered pixels and keeps annotation text editable.
+Recording ends when you press <strong>Stop recording</strong> or after one minute.</p></li>
+</ul>
+<p>To integrate another editor, call <code class="docutils literal notranslate"><span class="pre">bindView(stage,</span> <span class="pre">getAdapter)</span></code> on mount
+and use its return value for cleanup. The adapter supplies a stable owner
+for history, a preset scope, and callbacks for framing, restoring and
+capturing the scene. Register each interactive canvas with <code class="docutils literal notranslate"><span class="pre">registerPicker</span></code>.
+Pick points in physical units and project them back into canvas CSS pixels.</p>
+</section>
+</section>
+<section id="editor-controls">
+<h2>Editor controls<a class="headerlink" href="#editor-controls" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">GeometryTools</span></code> for a 3D selection. Pass the current tool, single
+selection state, snapping settings and callbacks. The component orders
+the tools and hides unavailable actions. Supply rotation help only for
+objects that support rotation. Use <code class="docutils literal notranslate"><span class="pre">MeshMetrics</span></code> for the display mode
+and <code class="docutils literal notranslate"><span class="pre">MeshDensity</span></code> for the presets. Omit the adaptive property if the
+solver supports only fixed densities. <code class="docutils literal notranslate"><span class="pre">AnalysisTabs</span></code> opens one panel
+at a time and sends an empty selection when it closes.</p>
+<p>Browser integrations use <code class="docutils literal notranslate"><span class="pre">mountGeometryTools</span></code>, <code class="docutils literal notranslate"><span class="pre">mountMeshTools</span></code> and
+<code class="docutils literal notranslate"><span class="pre">mountAnalysisTabs</span></code>. Keep the hosts mounted between edits so keyboard
+focus and scroll position survive updates.</p>
+</section>
 <section id="serve-a-local-copy">
 <h2>Serve a local copy<a class="headerlink" href="#serve-a-local-copy" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -453,7 +527,10 @@ whether the current selection is valid and an optional button limit.
 The default limit is two. A single selected choice is fixed text, while
 a single unselected choice remains an actionable button. Zero choices
 hide the control. Each host renders its own accessible HTML.</p>
-<p>Use <code class="docutils literal notranslate"><span class="pre">readLightTheme(key)</span></code> and <code class="docutils literal notranslate"><span class="pre">saveTheme(key,</span> <span class="pre">light)</span></code> with an application
+<p>Both Studios use <code class="docutils literal notranslate"><span class="pre">ThemeButton</span></code> to keep the theme consistent across workspaces.
+On localhost and 127.0.0.1 a preference cookie shares the theme across ports
+on the same host. Other deployments store it per origin.</p>
+<p>For independent applications use <code class="docutils literal notranslate"><span class="pre">readLightTheme(key)</span></code> and <code class="docutils literal notranslate"><span class="pre">saveTheme(key,</span> <span class="pre">light)</span></code> with an application
 specific storage key. When storage is blocked, the host can still apply
 the requested theme in memory.</p>
 <p>The standalone ES module exposes the same functions as the TypeScript entry.
@@ -482,6 +559,45 @@ an edit and <code class="docutils literal notranslate"><span class="pre">step(cu
 the pinned reference when replacing a solve. <code class="docutils literal notranslate"><span class="pre">pinRun</span></code> changes that
 reference. <code class="docutils literal notranslate"><span class="pre">panelWidth</span></code> clamps a pointer position to panel bounds and
 <code class="docutils literal notranslate"><span class="pre">sliderBounds</span></code> anchors drag limits to the initial value.</p>
+</section>
+<section id="using-the-shared-interface">
+<h2>Using the shared interface<a class="headerlink" href="#using-the-shared-interface" title="Link to this heading">#</a></h2>
+<p>The Graphite &amp; Copper palette, inspector cards, study tabs and navigation
+live in <code class="docutils literal notranslate"><span class="pre">frontend/src/design.ts</span></code>. Change the shared rules there and refresh
+both consumers. The optional <strong>Floor grid</strong> sits beneath the 3D model.
+Use <code class="docutils literal notranslate"><span class="pre">floorGrid</span></code> for a native grid helper and <code class="docutils literal notranslate"><span class="pre">floorGridLayers</span></code> for
+centered line segments. Both use the same scale, colors and subdivisions.
+The orientation marker remains independent of the grid.</p>
+<p>Call <code class="docutils literal notranslate"><span class="pre">installStudio()</span></code> once when the application starts. OptiFEM imports
+the React components from <code class="docutils literal notranslate"><span class="pre">frontend/src/components.tsx</span></code> through its
+vendor directory. MomentRT attaches them to dedicated DOM elements using
+the browser module. Keep each mounted element separate from any content
+that the host replaces during an update.</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">installStudio</span><span class="p">,</span><span class="w"> </span><span class="nx">mountTheme</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./scientific-studio.js"</span><span class="p">;</span>
+
+<span class="nx">installStudio</span><span class="p">();</span>
+<span class="nx">mountTheme</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#themeHost"</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>With a local checkout, run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">components</span></code> and open
+<code class="docutils literal notranslate"><span class="pre">build/components.html</span></code> to try the controls without a solver.
+Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">interfaces</span></code> with both sibling applications installed and
+Playwright Chromium available to compare the editors. The test starts
+temporary local servers and saves screenshots under <code class="docutils literal notranslate"><span class="pre">build/interfaces</span></code>.</p>
+</section>
+<section id="field-scales-and-playback">
+<h2>Field scales and playback<a class="headerlink" href="#field-scales-and-playback" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ScaleRange</span></code> in React or <code class="docutils literal notranslate"><span class="pre">mountScale(host,</span> <span class="pre">props)</span></code> in a standalone
+page. Pass physical sample values, the lower and upper limits, the unit
+and the renderer’s color stops. The histogram uses 60 bins with square-root
+heights. Set <code class="docutils literal notranslate"><span class="pre">scaleFactor</span></code> for an inverse hyperbolic sine mapping or
+<code class="docutils literal notranslate"><span class="pre">log</span></code> for logarithmic data. Pass <code class="docutils literal notranslate"><span class="pre">logFloor:</span> <span class="pre">0</span></code> for strictly positive data
+when the renderer uses the full logarithmic range.</p>
+<p><code class="docutils literal notranslate"><span class="pre">PlaybackBar</span></code> accepts a controlled frame index and a seek callback.
+<code class="docutils literal notranslate"><span class="pre">PlanePlayer</span></code> uses the same controls for spatial positions. The standalone
+<code class="docutils literal notranslate"><span class="pre">mountSlices</span></code> adapter accepts grid dimensions, physical extents in mm and a
+callback receiving the axis and sample index. Pass null to unmount a player
+when leaving its view.</p>
 </section>
 </section>
 
@@ -516,10 +632,18 @@ reference. <code class="docutils literal notranslate"><span class="pre">panelWid
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-3d-viewport">Shared 3D viewport</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-settings">Plot settings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-in-a-3d-view">Working in a 3D view</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#editor-controls">Editor controls</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#serve-a-local-copy">Serve a local copy</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#browser-example">Browser example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-behavior">Control behavior</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workspace-controls">Workspace controls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-shared-interface">Using the shared interface</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#field-scales-and-playback">Field scales and playback</a></li>
 </ul>
   </nav></div>
 
@@ -535,9 +659,9 @@ reference. <code class="docutils literal notranslate"><span class="pre">panelWid
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
