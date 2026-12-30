@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-30
+
 - Add standalone Scientific Plot, a multi-panel figure editor, curve analysis, spectra, fit diagnostics and Matplotlib export. Add sample calculations, grid cropping controls, camera tools and angle measurements.
 
 ## [0.5.0] - 2026-12-30
@@ -47,7 +49,8 @@
 
 - Share scientific units, dimensional expressions and control behavior across browser applications.
 
-[Unreleased]: https://github.com/MartinPdeS/Scientific-Studio/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/MartinPdeS/Scientific-Studio/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.6.0
 [0.5.0]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.5.0
 [0.4.2]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.4.2
 [0.4.1]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.4.1
