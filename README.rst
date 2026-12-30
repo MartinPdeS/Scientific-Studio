@@ -58,6 +58,27 @@ From a development checkout, run ``make components`` and open ``build/components
 
 Run ``make interfaces`` with both Studio checkouts installed alongside this repository and Playwright Chromium available. Review the screenshots in ``build/interfaces/`` at desktop, tablet and phone widths.
 
+Interactive plots and optional views
+------------------------------------
+
+Keep one main 3D view by default. In OptiFEM Studio, open **Views and layers** on a solved surface or slice to add a second camera. Drag the divider or use its arrow keys. Close the extra view to restore the full canvas. The layer controls use the same appearance settings as the main view.
+
+Use a plot legend to hide a series. Drag to pan, zoom with the plus and minus buttons and press **Fit** to restore the axes. Click two samples to read their signed differences. Arrow keys move the cursor and Enter pins it. CSV includes all source samples, even for hidden series. PNG and SVG export the visible plot.
+
+**Measure** works on original samples over the full domain. Area uses the trapezoidal rule and is omitted for gaps or non-increasing coordinates. FWHM assumes a nonnegative signal and a zero baseline. It uses linear interpolation at the nearest half-height crossings around the largest sample. A missing crossing leaves the width unavailable. Width has the horizontal axis unit and area has the product of the axis units.
+
+.. code-block:: javascript
+
+   import { mountScientificPlot } from "./scientific-studio.js";
+
+   const host = document.querySelector("#plot");
+   host.style.height = "320px";
+   mountScientificPlot(host, {
+     horizontal: "Distance (µm)",
+     vertical: "Temperature (K)",
+     series: [{ name: "Centerline", x: [0, 1, 2], y: [298, 312, 304] }],
+   });
+
 Contributing
 ------------
 

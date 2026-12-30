@@ -38,8 +38,23 @@ function render(host: Element, element: ReactNode) {
 export function mountFiles(host: Element) {
   render(host, <FileActions examplesId="examples" saveId="save" showNew />);
 }
-export function mountViewport(host: Element, props: ComponentProps<typeof ViewportToolbar>) {
-  render(host, <ViewportToolbar {...props} />);
+import { ViewMenu, ViewDivider } from "./views";
+type BrowserViews = ComponentProps<typeof ViewMenu> & {
+  divider: ComponentProps<typeof ViewDivider> & { host: Element };
+  linked: boolean;
+  link: (active: boolean) => void;
+};
+export function mountViewport(host: Element, {views, ...props}: ComponentProps<typeof ViewportToolbar> & {views?: BrowserViews}) {
+  render(host, <ViewportToolbar {...props}>
+    {props.children}
+    {views && <ViewMenu {...views}>
+      <label style={{display:"flex", gap:6, marginTop:8}}>
+        <input type="checkbox" checked={views.linked} onChange={e=>views.link(e.target.checked)} />
+        Link cameras
+      </label>
+    </ViewMenu>}
+    {views?.added && createPortal(<ViewDivider {...views.divider}/>, views.divider.host)}
+  </ViewportToolbar>);
 }
 export function mountFieldControls(host:Element, settingsHost:Element, props:ComponentProps<typeof FieldControls> | null) {
   render(host,props ? <FieldControls {...props} settingsHost={settingsHost}/> :
@@ -135,4 +150,12 @@ export function mountScientificViewport(host:Element, scene:HTMLElement, analysi
     analysis={<div className="viewport-slot" ref={slot=>{slot?.append(...analysis)}}/>}
   />);
   render(scene.querySelector("#cube")!,<ViewAxes focus={focus}/>);
+}
+
+export * from "./plots";
+export * from "./views";
+import { ScientificPlot, type PlotProps } from "./plots";
+
+export function mountScientificPlot(host: Element, props: PlotProps | null) {
+  render(host,props ? <ScientificPlot {...props}/> : null);
 }

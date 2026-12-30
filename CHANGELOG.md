@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add optional resizable 3D views, layer controls and interactive charts with measurement cursors and SVG, PNG and CSV export.
+
 ## [0.4.2] - 2026-12-29
 
 - Share plot settings, including color limits, mesh styles, linked sections and annotations. Compare rendered controls across six field views in the browser tests.

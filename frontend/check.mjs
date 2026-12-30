@@ -91,3 +91,16 @@ for (const zoom of [0.5, 1, 2, 4, 8, 16]) {
     for (let i=2; i<positions.length; i+=3) assert.ok(Math.abs(positions[i]+2.02)<1e-6);
   assert.equal(Math.max(...lines.positions),6.75);
 }
+
+const plots = await build({entryPoints:["src/plots.tsx"],bundle:true,format:"esm",write:false,define:{"process.env.NODE_ENV":'"production"'}});
+const {plotPath} = await import("data:text/javascript;base64," + Buffer.from(plots.outputFiles[0].contents).toString("base64"));
+const identity = x=>x;
+assert.equal(plotPath([0,1,2,3],[1,null,3,4],identity,identity),"M0.00,1.00M2.00,3.00L3.00,4.00");
+assert.equal(plotPath([0,.1,.2,.3,.4],[0,9,1,-7,0],identity,identity),"M0.00,0.00L0.10,9.00L0.30,-7.00L0.40,0.00");
+
+assert.deepEqual(ui.measureCurve([0,2,3],[0,6,0]), {peakX:2,maximum:6,minimum:0,fwhm:1.5,area:9});
+assert.equal(ui.measureCurve([0,1,2],[0,1,null]).fwhm,null);
+assert.equal(ui.measureCurve([0,1,2],[0,null,0]).area,null);
+assert.equal(ui.measureCurve([0,1,1],[0,1,0]).area,null);
+assert.equal(ui.measureCurve([0,1,2],[-1,1,0]).fwhm,null);
+assert.equal(ui.measureCurve([0,1],[null,NaN]),null);
