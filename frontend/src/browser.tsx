@@ -159,3 +159,8 @@ import { ScientificPlot, type PlotProps } from "./plots";
 export function mountScientificPlot(host: Element, props: PlotProps | null) {
   render(host,props ? <ScientificPlot {...props}/> : null);
 }
+
+import {FieldLab} from "./figures";
+export function mountFieldLab(host:Element,props:ComponentProps<typeof FieldLab>|null){
+ render(host,props?<FieldLab {...props}/>:null);
+}

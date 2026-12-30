@@ -63,6 +63,14 @@ Interactive plots and optional views
 
 Keep one main 3D view by default. In OptiFEM Studio, open **Views and layers** on a solved surface or slice to add a second camera. Drag the divider or use its arrow keys. Close the extra view to restore the full canvas. The layer controls use the same appearance settings as the main view.
 
+Open **Views and layers** to access camera tools, probes and exports. For an angle, pick the first endpoint, the vertex and the second endpoint. **Export probe coordinates** saves annotation coordinates and units.
+
+Expand a plot to fullscreen for detailed work. **A–B CSV** exports original samples between the two cursors, fitted values and residuals.
+
+Shift-drag a box to zoom one or both axes. **Axes** sets numeric limits, log scales, markers, line width, grid and export background. Choose a PNG scale from 1× to 4×. Double-click to fit.
+
+Pin two samples on one curve to integrate the interval and compute the sample mean. **Linear fit** overlays an unweighted least-squares fit in physical coordinates. Gaps and repeated or decreasing coordinates disable interval analysis.
+
 Use a plot legend to hide a series. Drag to pan, zoom with the plus and minus buttons and press **Fit** to restore the axes. Click two samples to read their signed differences. Arrow keys move the cursor and Enter pins it. CSV includes all source samples, even for hidden series. PNG and SVG export the visible plot.
 
 **Measure** works on original samples over the full domain. Area uses the trapezoidal rule and is omitted for gaps or non-increasing coordinates. FWHM assumes a nonnegative signal and a zero baseline. It uses linear interpolation at the nearest half-height crossings around the largest sample. A missing crossing leaves the width unavailable. Width has the horizontal axis unit and area has the product of the axis units.
@@ -78,6 +86,34 @@ Use a plot legend to hide a series. Drag to pan, zoom with the plus and minus bu
      vertical: "Temperature (K)",
      series: [{ name: "Centerline", x: [0, 1, 2], y: [298, 312, 304] }],
    });
+
+Scientific Plot
+---------------
+
+Write the standalone ES module to a web application's static directory.
+
+.. code-block:: python
+
+   from pathlib import Path
+   from scientific_studio import plot_module
+
+   Path("scientific-plot.js").write_bytes(plot_module())
+
+Mount a plot inside an element with a defined height.
+
+.. code-block:: javascript
+
+   import { mountPlot } from "./scientific-plot.js";
+   const chart = mountPlot(document.getElementById("trace"), {
+     horizontal: "Time (s)", vertical: "Power (W)",
+     series: [{name: "Detector", x: [0, 1, 2], y: [1, 4, 2]}]
+   });
+
+**Figure editor** freezes each added panel. Drag saved panels to reorder. Import two-column CSV in the same units as the active plot. Comparison uses linear interpolation within the reference domain. Zero denominators leave gaps. L¹, L² and L∞ are discrete sample norms.
+
+Spectra require uniform spacing and use a one-sided rectangular window with zero padding to a power of two. Power is mean-square per bin. Fits are unweighted. Standard errors use the local linear approximation. Inspect residuals before interpreting a fit.
+
+Matrix plots treat aligned curves as consecutive rows. Vector and streamline previews use the scalar gradient in X and row index coordinates. Use polar plots with nonnegative radii and angles in degrees. Python export uses NumPy and Matplotlib and accepts an output filename. Choose PDF, EPS, TIFF or PNG by extension.
 
 Contributing
 ------------

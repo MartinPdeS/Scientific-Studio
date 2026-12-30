@@ -14,3 +14,8 @@ def test_browser_module():
 def test_version():
     """Compare the public version with installed distribution metadata."""
     assert version("Scientific-Studio") == scientific_studio.__version__
+
+
+def test_plot_module():
+    """The standalone editor can mount independently of the Studio shell."""
+    assert b"mountPlot" in scientific_studio.plot_module()

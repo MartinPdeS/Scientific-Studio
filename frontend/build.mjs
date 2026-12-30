@@ -4,9 +4,10 @@ import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
 
 const notices = [new URL("../LICENSE", import.meta.url), ...["react","react-dom","scheduler","lucide-react"].map(name=>new URL("./node_modules/"+name+"/LICENSE",import.meta.url))];
+for(const standalone of process.argv[2]?[false]:[false,true]){
 const result = await build({
-  entryPoints: [fileURLToPath(new URL("./src/browser.tsx", import.meta.url))],
-  outfile: process.argv[2] ?? (process.env.STUDIO_OUT ? process.env.STUDIO_OUT + "/scientific-studio.js" : "../scientific_studio/assets/scientific-studio.js"),
+  entryPoints: [fileURLToPath(new URL(standalone?"./src/plot-entry.tsx":"./src/browser.tsx", import.meta.url))],
+  outfile: process.argv[2] ?? (process.env.STUDIO_OUT ?? "../scientific_studio/assets")+(standalone?"/scientific-plot.js":"/scientific-studio.js"),
   bundle: true,
   define: {"process.env.NODE_ENV": JSON.stringify("production")},
   minify: true,
@@ -19,3 +20,4 @@ const result = await build({
 const file = result.outputFiles[0];
 mkdirSync(dirname(file.path), { recursive: true });
 writeFileSync(file.path, file.text.replace(/[ \t]+$/gm, ""));
+}
