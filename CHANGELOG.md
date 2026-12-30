@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-30
+
 - Add optional resizable 3D views, layer controls and interactive charts with measurement cursors and SVG, PNG and CSV export.
 
 ## [0.4.2] - 2026-12-29
@@ -43,7 +45,8 @@
 
 - Share scientific units, dimensional expressions and control behavior across browser applications.
 
-[Unreleased]: https://github.com/MartinPdeS/Scientific-Studio/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/MartinPdeS/Scientific-Studio/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.5.0
 [0.4.2]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.4.2
 [0.4.1]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.4.1
 [0.4.0]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.4.0
