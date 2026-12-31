@@ -2,6 +2,12 @@ show_description: false
 introduction: |-
   Build consistent simulation workspaces in OptiFEM Studio and MomentRT Studio. Share scientific units, dimensional expressions, edit history, solver cancellation, command navigation, mesh density icons and PNG export across browser applications.
 sections:
+- title: Optical fields
+  content: |-
+    Use opticalProfile(x, y) on nonnegative samples with increasing distances. It returns the peak index, FWHM, half the 1/e² width and the first post-peak 1/e distance when crossings are resolved.
+- title: Plot analysis
+  content: |-
+    Drag the three opacity handles to adjust volume visibility. Keep named measurement points on plots and use Measure to show half-height crossings. In the figure editor, unwrap phase in radians, align phase curves on their common domain or estimate group delay from phase versus frequency in Hz using the positive time exponent convention. Adjacent phase steps must stay below π. Estimate Q from isolated power resonances with a zero baseline. Use the amplitude or power dB operation for a peak reference, local order for positive errors versus spacing, or Pareto selection for a cost curve sorted by strictly increasing cost.
 - title: Installation
   content: |-
     .. code-block:: console

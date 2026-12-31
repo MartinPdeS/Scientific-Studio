@@ -131,3 +131,23 @@ const temp={name:"Temperature",values:[300,400],unit:"K"};
 assert.deepEqual(calculateField(temp,"A − constant",temp,300).values,[0,100]);
 assert.throws(()=>calculateField(temp,"A / B",{...temp,values:[0,1]},1),/Undefined/);
 assert.throws(()=>calculateField(temp,"A + B",{...temp,unit:"V"},1),/identical units/);
+assert.equal(ui.opticalProfile([0,2,4],[0,1,0]).fwhm,2);
+assert.ok(Math.abs(ui.opticalProfile([0,2,4],[0,1,0]).radius-2*(1-Math.exp(-2)))<1e-12);
+assert.equal(ui.opticalProfile([0,2,4],[1,1/Math.E,0]).decay,2);
+assert.equal(ui.opticalProfile([0,2,4],[1,1,1]).fwhm,undefined);
+assert.equal(ui.opticalProfile([0,2,4],[1,null,0]),undefined);
+
+const radians={x:[0,1,2,3], y:[0,-2,2*Math.PI-4,2*Math.PI-6]};
+assert.ok(analyze(radians,"Group delay").y.every(t=>Math.abs(t-1/Math.PI)<1e-12));
+assert.deepEqual(analyze(radians,"Unwrap phase").y.map(Math.round),[0,-2,-4,-6]);
+assert.ok(analyze(radians,"Aligned phase difference",{...radians,y:radians.y.map(v=>v+.7)}).y.every(v=>Math.abs(v)<1e-12));
+assert.deepEqual(analyze({x:[0,1,2],y:[1,4,5]},"Remove linear baseline").y,[0,1,0]);
+assert.deepEqual(analyze({x:[0,1,2],y:[1,4,5]},"Ratio",{x:[0,1,2],y:[0,.01,1]},.02).y,[NaN,NaN,5]);
+assert.match(analyze({x:[1,2,3],y:[0,2,0]},"Resonance Q").report,/Q ≈ 2/);
+
+const cost={name:"Cost",x:[1,2,3,4],y:[3,2,4,1]};
+assert.deepEqual(analyze(cost,"Pareto minimum").x,[1,2,4]);
+assert.deepEqual(analyze(cost,"Pareto maximum").x,[1,3]);
+assert.deepEqual(analyze({...cost,x:[1,2,4],y:[1,4,16]},"Convergence order").y,[2,2]);
+assert.deepEqual(analyze({...cost,x:[1,2,3],y:[0,.1,1]},"Power dB").y,[NaN,-10,0]);
+assert.deepEqual(analyze({...cost,x:[1,2],y:[-.1,1]},"Amplitude dB").y,[-20,0]);

@@ -63,7 +63,10 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
         else:
             assert page.locator(".studio-project:visible").count()
         assert page.locator(".activity-tabs:visible button").all_text_contents()[0] == "Console"
-        assert page.locator(".waypoint:visible").all_text_contents() == ["Model", "Compute", "Analyze"]
+        sections = ["Model", "Compute", "Analyze"]
+        if module == "momentrt_studio":
+            sections.append("Advanced")
+        assert page.locator(".waypoint:visible").all_text_contents() == sections
         history = page.locator(".bar-history:visible")
         assert history.locator("button svg").count() == 2
         assert history.get_by_role("button", name="Undo").is_disabled()
@@ -198,7 +201,7 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
                     page.keyboard.press("Shift+v")
                     menu.get_by_text("Next view").click()
                     page.keyboard.press("Shift+v")
-                    menu.locator("summary").click()
+                    menu.locator("summary", has_text="Saved views").click()
                     menu.get_by_text("Test view", exact=True).click()
                     page.keyboard.press("Shift+v")
                     menu.get_by_text("Present fullscreen").click()
@@ -257,7 +260,7 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
             assert bounds["x"] == 0 and bounds["width"] == 168, (project, width, bounds)
             assert rail.first.bounding_box()["height"] == 39
             assert rail.first.bounding_box()["y"] < rail.nth(1).bounding_box()["y"]
-            assert sidebar.locator(".waypoint:visible").count() == 3
+            assert sidebar.locator(".waypoint:visible").count() == len(sections)
             actions = sidebar.locator(".studio-navigation-actions > button")
             assert actions.evaluate_all("buttons => buttons.map(el => el.dataset.action)") == [
                 "checks", "runs", "python", "publish",
@@ -302,17 +305,22 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
             page.locator("#run" if module == "momentrt_studio" else ".bar .primary").click()
             views = page.get_by_role("group", name="Field view", exact=True)
             views.wait_for(timeout=90000)
-            settings = page.get_by_role("button", name="Plot settings", exact=True)
+            settings = page.get_by_role("tab", name="Plot", exact=True)
             panel = page.locator("#plot-settings:visible")
             for view in ("Surface", "Slice", "Clip", "Isosurface", "Volume", "Streamlines"):
                 views.get_by_role("button", name=view, exact=True).click()
                 settings.click()
                 panel.wait_for()
                 print(project, view, flush=True)
-                panel.get_by_label("Manual limits", exact=True).check()
-                assert panel.get_by_label("Minimum color limit", exact=True).is_visible()
-                assert panel.get_by_label("Maximum color limit", exact=True).is_visible()
-                panel.get_by_label("Manual limits", exact=True).uncheck()
+                if module == "momentrt_studio":
+                    panel.get_by_label("Manual limits", exact=True).check()
+                    assert panel.get_by_label("Minimum color limit", exact=True).is_visible()
+                    assert panel.get_by_label("Maximum color limit", exact=True).is_visible()
+                    panel.get_by_label("Manual limits", exact=True).uncheck()
+                else:
+                    limits = page.get_by_role("group", name="Color limits", exact=True)
+                    assert limits.get_by_label("Lower color limit", exact=True).is_visible()
+                    assert limits.get_by_label("Upper color limit", exact=True).is_visible()
                 section = panel.get_by_text("Appearance", exact=True)
                 section.click()
                 assert not panel.get_by_label("Palette", exact=True).is_visible()
@@ -372,9 +380,9 @@ with sync_playwright() as runtime, ExitStack() as cleanup:
             assert action["x"] > 1200 and action["y"] < 60, (project, action)
             if module == "momentrt_studio":
                 page.set_viewport_size({"width": 390, "height": 840})
-                page.locator("#studySetup").click()
+                page.locator("#toggleParameters").click()
                 assert page.locator("#inspector").is_visible()
-                tabs.get_by_text("Dashboard", exact=True).click()
+                page.locator("#toggleParameters").click()
                 assert page.locator("#studyBoard").is_visible()
                 assert not page.locator("#inspector").is_visible()
             else:

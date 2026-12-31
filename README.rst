@@ -16,6 +16,16 @@ Documentation
 Use the `Scientific-Studio documentation <https://martinpdes.github.io/Scientific-Studio/docs/latest/>`__ to work through
 examples and look up the inputs and return values of individual functions.
 
+Optical fields
+--------------
+
+Use opticalProfile(x, y) on nonnegative samples with increasing distances. It returns the peak index, FWHM, half the 1/e² width and the first post-peak 1/e distance when crossings are resolved.
+
+Plot analysis
+-------------
+
+Drag the three opacity handles to adjust volume visibility. Keep named measurement points on plots and use Measure to show half-height crossings. In the figure editor, unwrap phase in radians, align phase curves on their common domain or estimate group delay from phase versus frequency in Hz using the positive time exponent convention. Adjacent phase steps must stay below π. Estimate Q from isolated power resonances with a zero baseline. Use the amplitude or power dB operation for a peak reference, local order for positive errors versus spacing, or Pareto selection for a cost curve sorted by strictly increasing cost.
+
 Installation
 ------------
 
