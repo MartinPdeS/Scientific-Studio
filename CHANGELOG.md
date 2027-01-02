@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2027-01-02
+
 - Add gallery controls for field views, optional style saving and collapsible visualization settings.
 
 ## [0.6.0] - 2026-12-30
@@ -51,7 +53,8 @@
 
 - Share scientific units, dimensional expressions and control behavior across browser applications.
 
-[Unreleased]: https://github.com/MartinPdeS/Scientific-Studio/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/MartinPdeS/Scientific-Studio/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.7.0
 [0.6.0]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.6.0
 [0.5.0]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.5.0
 [0.4.2]: https://github.com/MartinPdeS/Scientific-Studio/releases/tag/v0.4.2
