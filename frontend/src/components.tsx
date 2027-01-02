@@ -1443,12 +1443,14 @@ export type FieldControlsProps = {
   nodalDifference?:boolean;
   settingsHost?:Element;
   inline?:boolean;
+  allowStyleSaving?:boolean;
+  gallery?:{icon:(view:FieldView)=>ReactNode; range:ReactNode; shortcuts:ReactNode};
   crop?:GridCropOptions;
 };
 
 // Canvas implementations retain the native sample representation. The same
 // control tree drives both React editors and the standalone browser adapter.
-export function FieldControls({view,select,appearance,change,capabilities,actions,mobility,nodalDifference,settingsHost,inline,crop,objects,limits,sampling,phase,stream}: FieldControlsProps) {
+export function FieldControls({view,select,appearance,change,capabilities,actions,mobility,nodalDifference,settingsHost,inline,gallery,allowStyleSaving=true,crop,objects,limits,sampling,phase,stream}: FieldControlsProps) {
   const choices=(Object.keys(fieldViews) as FieldView[]).filter(key=>
     key==="Streamlines" ? capabilities.vectors : key==="Deformation" ? capabilities.displacement : true);
   const scalar=view!=="Streamlines" && view!=="Deformation";
@@ -1466,7 +1468,7 @@ export function FieldControls({view,select,appearance,change,capabilities,action
   const controls=<>
     {!inline && <PlotSettingsHeading/>}
     <div className="studio-field-settings" id="colorTools">
-    <details open><summary>Appearance</summary><div className="viewport-appearance">
+    <details className="plot-colors" open={!gallery}><summary>{gallery?.range ?? "Appearance"}</summary><div className="viewport-appearance">
       <label>Palette
         <select id="palette" aria-label="Palette" disabled={capabilities.signed}
           value={capabilities.signed?"Balance":appearance.palette} onChange={event=>change({palette:event.target.value})}>
@@ -1500,7 +1502,8 @@ export function FieldControls({view,select,appearance,change,capabilities,action
       {capabilities.surfaceRange&&view==="Surface"&&toggle("local","Surface range")}
       {scalar&&capabilities.maximum&&toggle("showMax","Domain maximum")}
     </div></details>
-    {(mesh||solids||sliceLayers||surfaceFlow||!!objects?.length)&&<details open className="plot-layers"><summary>Layers</summary><div className="viewport-appearance">
+    {gallery?.shortcuts}
+    {(mesh||solids||sliceLayers||surfaceFlow||!!objects?.length)&&<details open={!gallery} className="plot-layers"><summary>Layers</summary><div className="viewport-appearance">
       {view==="Slice"&&capabilities.contours&&<LayerControl label="Isolines" visible={!!appearance.isolines} toggle={isolines=>change({isolines})}>
         {toggle("contourLabels","Label isolines")}
       </LayerControl>}
@@ -1531,7 +1534,7 @@ export function FieldControls({view,select,appearance,change,capabilities,action
           <input type="checkbox" aria-label={item.name} checked={item.visible} onChange={e=>group.toggle(k,e.target.checked)}/></label>)}
       </details>)}
     </div></details>}
-    <details open className="field-visual"><summary>Visualization</summary><div className="viewport-appearance">
+    <details open={!gallery} className="field-visual"><summary>Visualization</summary><div className="viewport-appearance">
       {sampling&&<label>Sampling<select value={sampling.method} onChange={e=>sampling.set(e.target.value)}>
         {sampling.quadratic&&<option value="quadratic">Quadratic · by material</option>}
         <option value="material">By material</option><option value="raw">Raw elements</option><option value="nodal">Smooth across all</option>
@@ -1584,7 +1587,7 @@ export function FieldControls({view,select,appearance,change,capabilities,action
       {nodalDifference&&<p>Subtract compares nodal averages.</p>}
     </div></details>
     {crop && <GridCrop crop={crop}/>}
-    {inline && <div className="plot-bookmarks" role="group" aria-label={view+" style"}>
+    {inline && allowStyleSaving && <div className="plot-bookmarks" role="group" aria-label={view+" style"}>
       <button type="button" title="Keep the palette, opacity and overlays for this plot type while the inspector is open"
         onClick={()=>{
           const {palette,transfer,nestedLevels,isolines,ghost,shellBehind,shellOpacity,overlay,meshOpacity,meshColor,
@@ -1597,7 +1600,7 @@ export function FieldControls({view,select,appearance,change,capabilities,action
     </div>
   </>;
   return <>
-    <FieldViews choices={choices.map(key=>({label:key,help:fieldViews[key],active:key===view,run:()=>select(key)}))}/>
+    <FieldViews choices={choices.map(key=>({label:key,icon:gallery?.icon(key),help:fieldViews[key],active:key===view,run:()=>select(key)}))}/>
     {actions}
     {!inline && <PlotSettingsButton/>}
     {settingsHost ? createPortal(controls,settingsHost) : inline ? null :
@@ -1739,4 +1742,55 @@ export function ThresholdSlider({value,change,disabled=false,step=.01}:{
 }) {
   return <input aria-label="Threshold" type="range" min={step} max={1-step}
     step={step} disabled={disabled} value={value} onChange={event=>change(+event.target.value)}/>;
+}
+
+/** Persist named plot recipes independently of solver files and result arrays. */
+export function ViewLibrary<T>({storageKey, snapshot, apply}: {
+  storageKey:string;
+  snapshot:()=>T;
+  apply:(value:unknown)=>void;
+}) {
+  const [message, notify] = useState("");
+  const [name, rename] = useState("");
+  const [entries, update] = useState<[string,unknown][]>(() => {
+    try {
+      const rows = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+      if (Array.isArray(rows) && rows.every(r=>Array.isArray(r) && typeof r[0]==="string"))
+        return rows.slice(0,24);
+    } catch { /* Storage can be blocked in a private window. */ }
+    return [];
+  });
+  const key=name.trim();
+  const current=entries.find(([n])=>n===key);
+  function commit(rows:[string,unknown][]) {
+    try {
+      localStorage.setItem(storageKey,JSON.stringify(rows));
+      update(rows);
+      notify("Library updated on this device.");
+    } catch { notify("Browser storage unavailable or full."); }
+  }
+  return <details>
+    <summary>View templates ({entries.length})</summary>
+    <div style={{display:"grid",gap:8,paddingBlock:8}}>
+      <input aria-label="Template name" maxLength={54} value={name} placeholder="Name this view"
+        onChange={e=>{rename(e.target.value);notify("")}}/>
+      <select aria-label="Saved templates" value={current?.[0]??""}
+        onChange={e=>{rename(e.target.value);notify("")}}>
+        <option value="">Choose a template</option>
+        {entries.map(([n])=><option key={n}>{n}</option>)}
+      </select>
+      <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+        <button type="button" disabled={!key||(!current&&entries.length>=24)}
+          onClick={()=>commit([[key,snapshot()],...entries.filter(([n])=>n!==key)])}>
+          {current?"Update template":"Save template"}</button>
+        <button type="button" disabled={!current} onClick={()=>{
+          try {apply(current![1]); notify("View applied.");}
+          catch {notify("Incompatible template. Check the fields, units and model regions.");}
+        }}>Apply template</button>
+        <button type="button" disabled={!current}
+          onClick={()=>commit(entries.filter(([n])=>n!==key))}>Delete template</button>
+      </div>
+      {message && <small role="status">{message}</small>}
+    </div>
+  </details>;
 }

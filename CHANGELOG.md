@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add gallery controls for field views, optional style saving and collapsible visualization settings.
+
 ## [0.6.0] - 2026-12-30
 
 - Add standalone Scientific Plot, a multi-panel figure editor, curve analysis, spectra, fit diagnostics and Matplotlib export. Add sample calculations, grid cropping controls, camera tools and angle measurements.
